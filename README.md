@@ -7,7 +7,9 @@ Istanbul, Türkiye (UTC+3) · Open to remote engineering, CAD/FEA automation & A
 
 ---
 
-## Open-Source Engineering Repositories (MIT)
+## 8 Open-Source Engineering Repositories (MIT)
+
+**282 passing pytest tests**
 
 All software tools below are open-source and commercial-safe. SolidWorks automation scripts and table generators run inside your own licensed SolidWorks installation; FreeCAD/Gmsh/CalculiX pipelines run completely headless with zero commercial CAD/FEA licenses.
 
@@ -20,6 +22,7 @@ All software tools below are open-source and commercial-safe. SolidWorks automat
 | [`dxf-laser-qa-verifier`](https://github.com/seref-ky/dxf-laser-qa-verifier) | Pre-laser DXF QA CLI: open contours, duplicate/overlapping lines, zero-length entities, hole DFM (`d ≥ t`), cut length, pierces, mass + dark blueprint PNG preview | `69/69` `pytest` pass (`SB-180` clean PASS + 4-defect negative control FAIL) |
 | [`step-brep-dfm-checker`](https://github.com/seref-ky/step-brep-dfm-checker) | Headless STEP B-Rep & DFM verifier CLI (`FreeCAD/OpenCASCADE`): validity, multi-body interference, molding draft angles, wall-thickness ray sampling, stock size + 3D dark-studio PNG preview | `25/25` `pytest` pass (incl. live headless FreeCAD tests on `IK-120` & zero-draft negative control) |
 | [`solidworks-cutlist-and-bom-estimator`](https://github.com/seref-ky/solidworks-cutlist-and-bom-estimator) | SolidWorks Weldment Cut-List VBA macro + 1D 6 m structural bar nesting optimizer (FFD/BFD, kerf, trim, reusable remnants), multi-sheet RFQ `.xlsx` + dark cutting-plan PNG | `34/34` `pytest` pass (`18`-line steel frame packed into `12` bars at `79.11%`, overlength negative control verified) |
+| [`strip-layout-nesting-cli`](https://github.com/seref-ky/strip-layout-nesting-cli) | Progressive die strip layout & 180° paired nesting CLI · DXF + dark blueprint PNG | `39/39` `pytest` pass · `-34.8%` estimated scrap on the L-bracket sample |
 
 ---
 
