@@ -7,9 +7,9 @@ Istanbul, Türkiye (UTC+3) · Open to remote engineering, CAD/FEA automation & A
 
 ---
 
-## 8 Open-Source Engineering Repositories (MIT)
+## 9 Open-Source Engineering Repositories (MIT)
 
-**282 passing pytest tests**
+**331 passing pytest tests**, including property-based tests (Hypothesis)
 
 All software tools below are open-source and commercial-safe. SolidWorks automation scripts and table generators run inside your own licensed SolidWorks installation; FreeCAD/Gmsh/CalculiX pipelines run completely headless with zero commercial CAD/FEA licenses.
 
@@ -17,12 +17,13 @@ All software tools below are open-source and commercial-safe. SolidWorks automat
 |---|---|---|
 | [`calculix-headless-fea`](https://github.com/seref-ky/calculix-headless-fea) | Headless linear-static FEA pipeline: `STEP → Gmsh C3D10 → CalculiX 2.22 → PyVista → ReportLab PDF` | Analytical + ANSYS MAPDL displacement match (`0.00%` diff), equilibrium `< 0.001%` |
 | [`freecad-batch-pipeline`](https://github.com/seref-ky/freecad-batch-pipeline) | CSV-to-batch parametric CAD generator (`STEP/STL/FCStd`) + automated OpenCASCADE B-Rep QA | 5/5 flange family in `0.909 s`, `40/40` checks (`ΔV ≤ 9e-9 mm³`), negative control verified |
-| [`solidworks-automation-toolkit`](https://github.com/seref-ky/solidworks-automation-toolkit) | 5 Python COM CLI tools (`batch_export`, `sheetmetal_dxf`, `bom_extractor`, `prop_sync`, `dfm_audit`) + 5 ready-to-import VBA `.bas` macros | `29/29` offline `pytest` pass (mock COM harness + local SW type-lib check) |
-| [`solidworks-tables-and-materials`](https://github.com/seref-ky/solidworks-tables-and-materials) | SolidWorks `.sldmat` custom material XML library (12 EU/ISO grades), `$CONFIGURATION/$STATE` Design Table `.xlsx`, and Sheet-Metal Gauge/Bend Table generator | `86/86` `pytest` pass (XML schema & `G = E / 2(1+ν)` physics checks) |
-| [`dxf-laser-qa-verifier`](https://github.com/seref-ky/dxf-laser-qa-verifier) | Pre-laser DXF QA CLI: open contours, duplicate/overlapping lines, zero-length entities, hole DFM (`d ≥ t`), cut length, pierces, mass + dark blueprint PNG preview | `69/69` `pytest` pass (`SB-180` clean PASS + 4-defect negative control FAIL) |
-| [`step-brep-dfm-checker`](https://github.com/seref-ky/step-brep-dfm-checker) | Headless STEP B-Rep & DFM verifier CLI (`FreeCAD/OpenCASCADE`): validity, multi-body interference, molding draft angles, wall-thickness ray sampling, stock size + 3D dark-studio PNG preview | `25/25` `pytest` pass (incl. live headless FreeCAD tests on `IK-120` & zero-draft negative control) |
-| [`solidworks-cutlist-and-bom-estimator`](https://github.com/seref-ky/solidworks-cutlist-and-bom-estimator) | SolidWorks Weldment Cut-List VBA macro + 1D 6 m structural bar nesting optimizer (FFD/BFD, kerf, trim, reusable remnants), multi-sheet RFQ `.xlsx` + dark cutting-plan PNG | `34/34` `pytest` pass (`18`-line steel frame packed into `12` bars at `79.11%`, overlength negative control verified) |
-| [`strip-layout-nesting-cli`](https://github.com/seref-ky/strip-layout-nesting-cli) | Progressive die strip layout & 180° paired nesting CLI · DXF + dark blueprint PNG | `39/39` `pytest` pass · `-34.8%` estimated scrap on the L-bracket sample |
+| [`solidworks-automation-toolkit`](https://github.com/seref-ky/solidworks-automation-toolkit) | 5 Python COM CLI tools (`batch_export`, `sheetmetal_dxf`, `bom_extractor`, `prop_sync`, `dfm_audit`) + 5 ready-to-import VBA `.bas` macros | `30/30` offline `pytest` pass (mock COM harness + local SW type-lib check) |
+| [`solidworks-tables-and-materials`](https://github.com/seref-ky/solidworks-tables-and-materials) | SolidWorks `.sldmat` custom material XML library (12 EU/ISO grades), `$CONFIGURATION/$STATE` Design Table `.xlsx`, and Sheet-Metal Gauge/Bend Table generator | `87/87` `pytest` pass (XML schema & `G = E / 2(1+ν)` physics checks) |
+| [`dxf-laser-qa-verifier`](https://github.com/seref-ky/dxf-laser-qa-verifier) | Pre-laser DXF QA CLI: open contours, duplicate/overlapping lines, zero-length entities, hole DFM (`d ≥ t`), cut length, pierces, mass + dark blueprint PNG preview | `70/70` `pytest` pass (`SB-180` clean PASS + 4-defect negative control FAIL) |
+| [`step-brep-dfm-checker`](https://github.com/seref-ky/step-brep-dfm-checker) | Headless STEP B-Rep & DFM verifier CLI (`FreeCAD/OpenCASCADE`): validity, multi-body interference, molding draft angles, wall-thickness ray sampling, stock size + 3D dark-studio PNG preview | `26/26` `pytest` pass (incl. live headless FreeCAD tests on `IK-120` & zero-draft negative control) |
+| [`solidworks-cutlist-and-bom-estimator`](https://github.com/seref-ky/solidworks-cutlist-and-bom-estimator) | SolidWorks Weldment Cut-List VBA macro + 1D 6 m structural bar nesting optimizer (FFD/BFD, kerf, trim, reusable remnants), multi-sheet RFQ `.xlsx` + dark cutting-plan PNG | `35/35` `pytest` pass (`18`-line steel frame packed into `12` bars at `79.11%`, overlength negative control verified) |
+| [`strip-layout-nesting-cli`](https://github.com/seref-ky/strip-layout-nesting-cli) | Progressive die strip layout & 180° paired nesting CLI · DXF + dark blueprint PNG | `40/40` `pytest` pass · `-34.8%` estimated scrap on the L-bracket sample |
+| [`sheetmetal-mcp-server`](https://github.com/seref-ky/sheetmetal-mcp-server) | Local MCP server (stdio) that lets AI assistants call the strip layout, laser DXF QA and STEP DFM tools with path and time limits | `35/35` `pytest` pass over a real stdio client (Windows, Python 3.12) |
 
 ---
 
