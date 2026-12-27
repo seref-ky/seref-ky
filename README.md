@@ -7,14 +7,15 @@ Istanbul, Türkiye (UTC+3) · Open to full-time mechanical design / process role
 
 ---
 
-## 10 Open-Source Engineering Repositories (MIT)
+## 11 Open-Source Engineering Repositories (MIT)
 
-**331 passing pytest tests** (including property-based tests with Hypothesis) + **11 Node tests** & **1,200-view OpenCASCADE HLR check**
+**734 passing pytest tests** (including property-based tests with Hypothesis & Node.js engine checks) + **1,200-view OpenCASCADE HLR check**
 
-All software tools below are open-source and commercial-safe. SolidWorks automation scripts and table generators run inside your own licensed SolidWorks installation; FreeCAD/Gmsh/CalculiX pipelines run headless with zero commercial CAD/FEA licenses.
+All software tools below are open-source and commercial-safe. SolidWorks automation scripts and table generators run inside your own licensed SolidWorks installation; FreeCAD/Gmsh/CalculiX pipelines run headless with zero commercial CAD/FEA licenses; browser calculators run locally with zero external dependencies.
 
 | Repository | Focus | Verification |
 |---|---|---|
+| [`mechanical-engineering-tools`](https://github.com/seref-ky/mechanical-engineering-tools) | 8 zero-dependency browser engineering calculators (EN/TR): ISO 286 fits & threads, press brake & multi-bend DXF, CNC DFM, bolted joint (ISO 898-1/VDI 2230), helical compression spring (EN 13906-1), shaft/DIN 6885-A key/ISO 281 bearing life, Eurocode 3 fillet weld sizing, and WC/RSS tolerance stack-up | `403/403` `pytest` + Node.js checks (`ezdxf` DXF validation, textbook & ISO/DIN/EN tables) |
 | [`drawing-tutor`](https://github.com/seref-ky/drawing-tutor) | Browser-based, **no-AI** mistake checker & practice-sheet generator for hand-drawn engineering drawings (TR/EN, DXF export) | `1,200` views matched vs OpenCASCADE HLR (`0` diffs); `100/105` mistakes on 40 simulated photos (`52` false marks on 10 sheets; real paper test pending) |
 | [`calculix-headless-fea`](https://github.com/seref-ky/calculix-headless-fea) | Headless linear-static FEA pipeline: `STEP → Gmsh C3D10 → CalculiX 2.22 → PyVista → ReportLab PDF` | Analytical + ANSYS MAPDL displacement match (`0.00%` diff), equilibrium `< 0.001%` |
 | [`freecad-batch-pipeline`](https://github.com/seref-ky/freecad-batch-pipeline) | CSV-to-batch parametric CAD generator (`STEP/STL/FCStd`) + automated OpenCASCADE B-Rep QA | 5/5 flange family in `0.909 s`, `40/40` checks (`ΔV ≤ 9e-9 mm³`), negative control verified |
@@ -34,6 +35,14 @@ All software tools below are open-source and commercial-safe. SolidWorks automat
 - **DXF Scrap & Strip Layout Calculator:** Single-row vs paired staggered strip layout, scrap per 1,000 parts, and press class → [serefkaya.info/tools/scrap-calculator/](https://serefkaya.info/tools/scrap-calculator/)
 - **Injection Molding Pre-Check (STL):** Clamping force, shot weight, ray-grid undercut scan, and averaged draft check → [serefkaya.info/tools/molding-check/](https://serefkaya.info/tools/molding-check/)
 - **STEP + DXF Drawing Check:** Compares 3D model holes, diameters, and radii against DXF callouts and overridden dimensions → [serefkaya.info/tools/drawing-check/](https://serefkaya.info/tools/drawing-check/)
+- **ISO 286-2 Fits, Threads & Counterbores:** `1–500 mm` fits, ISO 261/262 tap drills, ISO 273 clearance, DIN 974-1 counterbores, NPT/G tables → [serefkaya.info/tools/thread-tolerance/](https://serefkaya.info/tools/thread-tolerance/)
+- **Press Brake, V-Die & Multi-Bend DXF:** Air-bending tonnage, V-die selection, L/U/Z/Hat flat pattern & downloadable R12 DXF → [serefkaya.info/tools/press-brake/](https://serefkaya.info/tools/press-brake/)
+- **CNC Milling DFM & Cutting Parameters:** RPM, feed, MRR, power, cutting time, pocket reach & corner-radius checks → [serefkaya.info/tools/cnc-dfm/](https://serefkaya.info/tools/cnc-dfm/)
+- **Bolted Joint Preload & Torque (ISO 898-1 / VDI 2230):** `M3–M30`, `4.6–12.9`, tightening torque, clamp force, slip & bearing check → [serefkaya.info/tools/bolted-joint/](https://serefkaya.info/tools/bolted-joint/)
+- **Helical Compression Spring Designer (EN 13906-1):** Spring rate, Wahl stress, clash margin, buckling & surge frequency → [serefkaya.info/tools/spring-designer/](https://serefkaya.info/tools/spring-designer/)
+- **Shaft, DIN 6885-A Keyway & ISO 281 Bearing Life:** Von Mises shaft sizing, parallel key shear/bearing & `60xx/62xx/63xx` `L10h` → [serefkaya.info/tools/shaft-bearing/](https://serefkaya.info/tools/shaft-bearing/)
+- **Fillet Weld Sizing (Eurocode 3 EN 1993-1-8):** Combined `N+V+M+T` directional check (`S235–S460`), throat limits & weld metal mass → [serefkaya.info/tools/weld-sizing/](https://serefkaya.info/tools/weld-sizing/)
+- **Tolerance Stack-Up Analyzer (WC / RSS / Cp-Cpk):** Signed multi-link loops, Gaussian DPMO & Pareto variance sensitivity → [serefkaya.info/tools/tolerance-stackup/](https://serefkaya.info/tools/tolerance-stackup/)
 - **Hand-Drawn Engineering Drawing Checker:** Finds missing/extra lines, centre lines, and contradictory dimensions in student sheets (no AI needed) → [seref-ky.github.io/drawing-tutor/](https://seref-ky.github.io/drawing-tutor/)
 
 ---
@@ -55,4 +64,4 @@ All software tools below are open-source and commercial-safe. SolidWorks automat
 
 - **CAD & Tooling:** SolidWorks (parts, mated assemblies, molds, drawings), FreeCAD 1.1 headless (`freecadcmd`), CadQuery, AutoCAD / Mechanical / MEP (`accoreconsole`)
 - **Simulation & QA:** ANSYS Mechanical / MAPDL / Fluent *(personal/academic studies)*, Gmsh (C3D10), CalculiX (`ccx`), PyVista, ReportLab
-- **Automation & Standards:** Python 3.12, OpenCASCADE B-Rep checks, `ezdxf`, SolidWorks COM/VBA, ISO 2768 / ISO 286 / DIN 6885
+- **Automation & Standards:** Python 3.12, OpenCASCADE B-Rep checks, `ezdxf`, SolidWorks COM/VBA, ISO 2768 / ISO 286 / DIN 6885 / EN 1993-1-8 / EN 13906-1
